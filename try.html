@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Godfrey Okoye University - Campus Pal Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'deep-blue': '#0E2366FF',
+                        'soft-gold': '#D4AF37',
+                        'light-gray-bg': '#F5F7FA'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="try.css">
+</head>
+<body class="font-sans bg-light-gray-bg text-gray-900">
+
+    <aside class="sidebar w-64 p-4">
+        <div class="mb-8 text-center">
+            <h1 class="text-soft-gold text-2xl font-bold">Godfrey Okoye University</h1>
+            <p class="text-white text-lg mt-2">Campus Pal</p>
+        </div>
+        <nav>
+            <ul class="space-y-2">
+                <li><a href="#timetable" class="nav-link block p-3 text-white rounded active">Timetable</a></li>
+                <li><a href="#events" class="nav-link block p-3 text-white rounded">Events Calendar</a></li>
+                <li><a href="#faqs" class="nav-link block p-3 text-white rounded">FAQs</a></li>
+                <li><a href="#contact" class="nav-link block p-3 text-white rounded">Contact</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <div class="hamburger cursor-pointer" onclick="toggleSidebar()">☰</div>
+
+    <main class="main-content p-6">
+
+        <header class="mb-6">
+            <h1 class="text-deep-blue text-3xl font-bold">Gouni dashboard </h1>
+        </header>
+
+        <section id="timetable" class="mb-8 fade-in">
+            <h2 class="text-deep-blue text-2xl font-bold mb-4">Timetable</h2>
+            <div class="overflow-x-auto bg-white rounded-lg shadow-md">
+                <table>
+                    <thead class="bg-soft-gold text-white">
+                        <tr>
+                            <th>Course Code</th>
+                            <th>Course Title</th>
+                            <th>Units</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>MTH102</td><td>Elementary Mathematics II</td><td>3</td></tr>
+                        <tr><td>MAT102</td><td>General Mathematics II</td><td>3</td></tr>
+                        <tr><td>PHY102</td><td>General Physics II</td><td>2</td></tr>
+                        <tr><td>GOU-CSC114</td><td>User Interface And User Experience</td><td>2</td></tr>
+                        <tr><td>CSC102</td><td>Problem Solving</td><td>3</td></tr>
+                        <tr><td>PHY108</td><td>General Physics Practical II</td><td>1</td></tr>
+                        <tr><td>GOU-CSC116</td><td>Special Computer Science Topics In Health</td><td>2</td></tr>
+                        <tr><td>GOU-CSC102</td><td>Introduction To Project Management</td><td>3</td></tr>
+                        <tr><td>GOU-CSC196</td><td>Introduction To Programming And IT Skill</td><td>2</td></tr>
+                        <tr><td>CS102</td><td>Character Assessment</td><td>1</td></tr>
+                        <tr><td>GST112</td><td>Nigerian Peoples And Culture</td><td>2</td></tr>
+                        <tr><td>GST111B</td><td>Communication In English II</td><td>1</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="events" class="mb-8 fade-in">
+            <h2 class="text-deep-blue text-2xl font-bold mb-4"> Events Calendar - October 2024</h2>
+            <div id="calendar" class="bg-white rounded-lg shadow-md p-4">
+                <div class="flex justify-between items-center mb-4">
+                    <button class="px-4 py-2 bg-deep-blue text-white rounded" onclick="prevMonth()">Previous</button>
+                    <h3 class="text-xl font-bold" id="monthYear"></h3>
+                    <button class="px-4 py-2 bg-deep-blue text-white rounded" onclick="nextMonth()">Next</button>
+                </div>
+                <div class="grid grid-cols-7 gap-1">
+                    <div class="text-center font-bold">Sun</div>
+                    <div class="text-center font-bold">Mon</div>
+                    <div class="text-center font-bold">Tue</div>
+                    <div class="text-center font-bold">Wed</div>
+                    <div class="text-center font-bold">Thu</div>
+                    <div class="text-center font-bold">Fri</div>
+                    <div class="text-center font-bold">Sat</div>
+                </div>
+                <div id="calendarDays" class="grid grid-cols-7 gap-1 mt-2"></div>
+            </div>
+        </section>
+
+        <section id="faqs" class="mb-8 fade-in">
+            <h2 class="text-deep-blue text-2xl font-bold mb-4"> FAQs</h2>
+            <div class="space-y-4">
+                <div class="faq-item bg-white rounded-lg shadow-md overflow-hidden">
+                    <div class="p-4 cursor-pointer flex justify-between items-center" onclick="toggleFaq(this)">
+                        <span class="font-bold">Can I pay tuition in installments?</span>
+                        <span class="text-soft-gold text-xl">+</span>
+                    </div>
+                    <div class="p-4 pt-0 text-gray-700">Yes, payments are structured as 60% for the first semester and 40% for the second semester.</div>
+                </div>
+                <div class="faq-item bg-white rounded-lg shadow-md overflow-hidden">
+                    <div class="p-4 cursor-pointer flex justify-between items-center" onclick="toggleFaq(this)">
+                        <span class="font-bold">What are the hostel requirements?</span>
+                        <span class="text-soft-gold text-xl">+</span>
+                    </div>
+                    <div class="p-4 pt-0 text-gray-700">Students must bring a laptop, lockable cupboard, cooking utensils, and other essentials for shared living.</div>
+                </div>
+                <div class="faq-item bg-white rounded-lg shadow-md overflow-hidden">
+                    <div class="p-4 cursor-pointer flex justify-between items-center" onclick="toggleFaq(this)">
+                        <span class="font-bold">Is there a food policy?</span>
+                        <span class="text-soft-gold text-xl">+</span>
+                    </div>
+                    <div class="p-4 pt-0 text-gray-700">Students are responsible for cooking their meals or purchasing from nearby restaurants.</div>
+                </div>
+                <div class="faq-item bg-white rounded-lg shadow-md overflow-hidden">
+                    <div class="p-4 cursor-pointer flex justify-between items-center" onclick="toggleFaq(this)">
+                        <span class="font-bold">What's the off-campus policy?</span>
+                        <span class="text-soft-gold text-xl">+</span>
+                    </div>
+                    <div class="p-4 pt-0 text-gray-700">Off-campus leave is granted only for health or family care, requiring Vice Chancellor's approval.</div>
+                </div>
+                <div class="faq-item bg-white rounded-lg shadow-md overflow-hidden">
+                    <div class="p-4 cursor-pointer flex justify-between items-center" onclick="toggleFaq(this)">
+                        <span class="font-bold">When is resumption?</span>
+                        <span class="text-soft-gold text-xl">+</span>
+                    </div>
+                    <div class="p-4 pt-0 text-gray-700">September 26th for 300L Medicine students, and October 4th for others.</div>
+                </div>
+                <div class="faq-item bg-white rounded-lg shadow-md overflow-hidden">
+                    <div class="p-4 cursor-pointer flex justify-between items-center" onclick="toggleFaq(this)">
+                        <span class="font-bold">Where is the university located?</span>
+                        <span class="text-soft-gold text-xl">+</span>
+                    </div>
+                    <div class="p-4 pt-0 text-gray-700">Thinker’s Corner, Enugu, near the Orthopedic Hospital.</div>
+                </div>
+                <div class="faq-item bg-white rounded-lg shadow-md overflow-hidden">
+                    <div class="p-4 cursor-pointer flex justify-between items-center" onclick="toggleFaq(this)">
+                        <span class="font-bold">How can I book a taxi?</span>
+                        <span class="text-soft-gold text-xl">+</span>
+                    </div>
+                    <div class="p-4 pt-0 text-gray-700">Use apps like Bolt, or opt for keke (tricycle) and local bus services.</div>
+                </div>
+                <div class="faq-item bg-white rounded-lg shadow-md overflow-hidden">
+                    <div class="p-4 cursor-pointer flex justify-between items-center" onclick="toggleFaq(this)">
+                        <span class="font-bold">Are ATMs available?</span>
+                        <span class="text-soft-gold text-xl">+</span>
+                    </div>
+                    <div class="p-4 pt-0 text-gray-700">GTBank and UBA ATMs are on campus, with others nearby.</div>
+                </div>
+                <div class="faq-item bg-white rounded-lg shadow-md overflow-hidden">
+                    <div class="p-4 cursor-pointer flex justify-between items-center" onclick="toggleFaq(this)">
+                        <span class="font-bold">What documents are required for resumption?</span>
+                        <span class="text-soft-gold text-xl">+</span>
+                    </div>
+                    <div class="p-4 pt-0 text-gray-700">Bring JAMB printout, O’level results, admission evidence, medical report, and passport photos.</div>
+                </div>
+            </div>
+        </section>
+
+        <footer id="contact" class="bg-deep-blue text-white p-6 rounded-lg mt-8">
+            <h2 class="text-xl font-bold mb-4 text-soft-gold">📞 Contact</h2>
+            <p>Email: <a href="mailto:Fidelisene645@gmail.com" class="text-soft-gold underline">Fidelisene645@gmail.com</a></p>
+            <p>Phone: <a href="tel:07046675155" class="text-soft-gold underline">07046675155</a></p>
+        </footer>
+    </main>
+
+    <div class="event-modal" id="eventModal">
+        <div class="event-modal-content">
+            <span class="text-right cursor-pointer text-2xl" onclick="closeModal()">&times;</span>
+            <img id="eventImage" src="" class="w-full h-32 object-cover rounded mt-4">
+            <h3 class="text-xl font-bold mt-4" id="eventTitle"></h3>
+            <p class="text-sm text-gray-600 italic" id="eventDate"></p>
+            <p class="mt-2" id="eventDescription"></p>
+        </div>
+    </div>
+    <script src="style.js"></script>
+</body>
+</html>
